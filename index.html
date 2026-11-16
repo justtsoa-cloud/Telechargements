@@ -843,6 +843,9 @@
 
         <p class="section-sub" style="margin-top:50px; margin-bottom:24px; color:#6B46C1;">📒 Spécial PédaGO — cahier de texte et suivi pédagogique</p>
         <div class="packs-grid packs-grid-narrow" id="packsGridPedago"></div>
+
+        <p class="section-sub" style="margin-top:50px; margin-bottom:24px;">🔧 Personnalisation — configurations sur mesure</p>
+        <div class="packs-grid packs-grid-narrow" id="packsGridPersonnalisation"></div>
     </div>
 </section>
 
@@ -1076,21 +1079,23 @@
             requires_key: true,
             download_url: ''
         },
+    ];
+
+    // === PERSONNALISATION (packs sur mesure, clients précis) ===
+    // Noms volontairement génériques, jamais de référence à l'établissement. Sert surtout
+    // à distribuer les mises à jour sans déplacement — clé déjà en possession du client,
+    // pas de vente publique associée. Gamme à part, jamais mélangée avec Plus (gridNormal).
+    const PERSONNALISATION_PACKS = [
         {
-            // Pack sur mesure pour un client précis (nom volontairement générique, pas de
-            // référence à l'établissement) : sert surtout à distribuer les mises à jour sans
-            // déplacement — clé déjà en sa possession, pas de vente publique associée.
             id: 10,
-            name: 'Spécial',
-            icon: '⭐',
+            name: 'Personnalisation',
+            icon: '🔧',
             size: '25 Mo',
             description: '🔐 Pack sur mesure — configuration personnalisée.',
             requires_key: true,
             download_url: ''
         },
         {
-            // 2e client sur mesure, 2 produits distincts — même principe que le pack 10
-            // ci-dessus (nom générique, pas de référence à l'établissement).
             id: 13,
             name: 'Personnalisation 01',
             icon: '🔧',
@@ -1202,7 +1207,7 @@
     ];
 
     // Tous les fichiers qui passent par la modale "clé" (packs payants + portails gratuits + PédaGO).
-    const KEYED_FILES = PACKS.concat(FREE_PORTAILS).concat(PEDAGO_PACKS).concat(PEDAGO_FREE_PORTAILS).concat(BULLETIN_APP);
+    const KEYED_FILES = PACKS.concat(FREE_PORTAILS).concat(PEDAGO_PACKS).concat(PEDAGO_FREE_PORTAILS).concat(BULLETIN_APP).concat(PERSONNALISATION_PACKS);
 
     let pendingFile = null;
 
@@ -1250,6 +1255,7 @@
         const gridPortailsGratuits = document.getElementById('packsGridPortailsGratuits');
         const gridPortailPedago = document.getElementById('packsGridPortailPedago');
         const gridPedago = document.getElementById('packsGridPedago');
+        const gridPersonnalisation = document.getElementById('packsGridPersonnalisation');
         gridNormal.innerHTML = '';
         gridFR.innerHTML = '';
         gridGestion.innerHTML = '';
@@ -1257,6 +1263,7 @@
         gridPortailsGratuits.innerHTML = '';
         gridPortailPedago.innerHTML = '';
         gridPedago.innerHTML = '';
+        gridPersonnalisation.innerHTML = '';
 
         PACKS.forEach((pack, index) => {
             const card = document.createElement('div');
@@ -1276,6 +1283,23 @@
                 : (pack.id === 5 || pack.id === 6) ? gridFR
                 : gridNormal;
             grid.appendChild(card);
+            setTimeout(() => card.classList.add('visible'), 200 + index * 100);
+        });
+
+        PERSONNALISATION_PACKS.forEach((pack, index) => {
+            const card = document.createElement('div');
+            card.className = 'file-card fade-up';
+            card.innerHTML = `
+                <span class="icon">${pack.icon}</span>
+                <span class="badge badge-locked">🔐 Clé requise</span>
+                <h3>${pack.name}</h3>
+                <div class="size"><i class="fas fa-hdd"></i> ${pack.size}</div>
+                <div class="desc">${pack.description}</div>
+                <button onclick="requestDownload(${pack.id})" class="btn-primary btn-download">
+                    <i class="fas fa-lock"></i> Télécharger
+                </button>
+            `;
+            gridPersonnalisation.appendChild(card);
             setTimeout(() => card.classList.add('visible'), 200 + index * 100);
         });
 
