@@ -735,6 +735,15 @@
             .btn-success { font-size: 0.95rem; padding: 12px 24px; }
             .demo-card .icon { font-size: 3rem; }
         }
+        /* ===== AJUSTEMENTS TÉLÉPHONE ===== */
+        .demo-card { min-width: 0; }
+        .demo-card h3, .file-card h3 { overflow-wrap: break-word; word-break: break-word; }
+        @media (max-width: 1024px) { .footer a { display: inline-block; padding: 8px 0; } }
+        /* Anciens Android (avant 2020) : pas d'espace automatique entre icône et texte */
+        @supports not (aspect-ratio: 1 / 1) {
+            .logo i, .nav-links a i, .contact-buttons a i, .btn-success i { margin-right: 8px; }
+            .nav-links a, .contact-buttons a, .switch-pill { margin: 5px; }
+        }
     </style>
 </head>
 <body>
